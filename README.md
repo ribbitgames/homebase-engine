@@ -5,13 +5,13 @@ The crates that games made in [Homebase](https://github.com/ribbitgames) build o
 each mesh, texture and sound is downloaded only when something needs it, by the hash of its bytes, so what a
 player already has is never downloaded again.
 
-This is a copy. The crates are developed inside Homebase, which is private, and copied here with each change, so
-pull requests can't be merged here. Comments that name `docs/` or a numbered decision mean documents that stay
-there.
+Homebase itself is private and builds on these crates as games do, by commit. Comments that name `docs/` or a
+numbered decision mean documents that stay there.
 
 ## Use
 
-A game pins one commit, and the same patched Bevy crates:
+A game pins one commit, and the same patched Bevy crates. There are no numbered versions yet: the crates go to
+crates.io once they are stable.
 
 ```toml
 [dependencies]
@@ -34,6 +34,11 @@ fn main() {
 
 `cargo run` plays the folder it runs in. In a browser a game needs Homebase, which converts its files and
 serves them.
+
+## Change
+
+`sh check.sh` checks everything: formatting, lints for the desktop and the browser, and tests. It needs the
+`wasm32-unknown-unknown` target. Run it before each push to `main`. Never rewrite `main`: games name its commits.
 
 ## License
 
