@@ -1,0 +1,21 @@
+[package]
+name = "homebase_player_assets"
+description = "The player's own asset types: converted meshes, the sky, and a project's scene, material and character files."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["std", "async_executor", "bevy_asset", "bevy_image", "bevy_shader", "ktx2", "3d_bevy_render"] }
+homebase_content_meshes.workspace = true
+homebase_content_sky.workspace = true
+homebase_project.workspace = true
+image = { workspace = true, features = ["hdr"] }
+thiserror.workspace = true
+
+[dev-dependencies]
+meshopt.workspace = true

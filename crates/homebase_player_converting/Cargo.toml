@@ -1,0 +1,19 @@
+[package]
+name = "homebase_player_converting"
+description = "Playing a checkout: its meshes are converted as they are asked for."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bevy = { workspace = true, features = ["std", "bevy_log", "async_executor", "bevy_asset", "bevy_image", "bevy_shader", "ktx2"] }
+homebase_content.workspace = true
+homebase_converters_engine.workspace = true
+homebase_converters_meshes.workspace = true
+homebase_player_content.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "sync", "time"] }

@@ -1,0 +1,16 @@
+[package]
+name = "homebase_player_camera"
+description = "Looking at a scene: its camera, exposure and post-processing, flying, and the recorded path."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["std", "async_executor", "bevy_asset", "bevy_image", "bevy_shader", "ktx2", "default_app", "3d_bevy_render", "bevy_winit", "dds", "tga", "free_camera", "bluenoise_texture", "dfg_lut"] }
+homebase_content.workspace = true
+homebase_player_assets.workspace = true
+homebase_player_scene.workspace = true

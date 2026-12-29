@@ -1,0 +1,32 @@
+[package]
+name = "homebase_converters_meshes"
+description = "The rules that convert meshes and cut them into meshlets."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+homebase_content_meshes.workspace = true
+homebase_converters_engine.workspace = true
+anyhow.workspace = true
+bytes.workspace = true
+futures-util.workspace = true
+parking_lot.workspace = true
+# Meshlets: Bevy's own clustering and simplification, so the player loads its output as is.
+bevy = { workspace = true, optional = true, features = ["std", "bevy_pbr", "meshlet_processor"] }
+# Reading GLBs: `mesh.compress` and `mesh.meshlets`.
+gltf = { workspace = true, features = ["utils", "names"] }
+# Ordering and compressing meshes for the GPU and the wire: `mesh.compress`.
+meshopt.workspace = true
+
+[dev-dependencies]
+bytesize.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[features]
+# The `mesh.meshlets` rule. Off by default: it builds Bevy's renderer.
+meshlet = ["dep:bevy"]

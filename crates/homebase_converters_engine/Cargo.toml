@@ -1,0 +1,28 @@
+[package]
+name = "homebase_converters_engine"
+description = "Runs conversion steps: deep constructive traces, early cutoff, a suspending scheduler, and the stores and sources it works from. Knows no file format."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bytes.workspace = true
+bytesize.workspace = true
+futures-util.workspace = true
+homebase_content.workspace = true
+lru.workspace = true
+parking_lot.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sysinfo = { workspace = true, features = ["system"] }
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "process", "fs", "time"] }
+uuid = { workspace = true, features = ["v4"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

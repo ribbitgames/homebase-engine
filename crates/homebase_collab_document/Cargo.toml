@@ -1,0 +1,16 @@
+[package]
+name = "homebase_collab_document"
+description = "A scene as a CRDT document (yrs): entities as component patches keyed by reflect type path, undo, y-sync framing. Apart from homebase_collab, so the whiteboard canvas is built again only when it changes."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bevy_reflect.workspace = true
+parking_lot.workspace = true
+yrs.workspace = true

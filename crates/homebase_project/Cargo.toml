@@ -1,0 +1,19 @@
+[package]
+name = "homebase_project"
+description = "A Homebase project's files: the JSON people, agents and Lore diff, and the rkyv archives the player plays instead. Shared by the converters and the player, the browser's included. See docs/architecture/game-pipeline/player.md."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3.workspace = true
+homebase_content.workspace = true
+rkyv.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true

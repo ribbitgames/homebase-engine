@@ -1,0 +1,34 @@
+[package]
+name = "homebase_player_content"
+description = "How the player reads a branch's converted files: Bevy's asset reader over the content store, and its textures."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["std", "async_executor", "bevy_asset", "bevy_image", "bevy_shader", "ktx2"] }
+homebase_content.workspace = true
+thiserror.workspace = true
+wgpu-types.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+homebase_project.workspace = true
+parking_lot.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bytes.workspace = true
+js-sys.workspace = true
+wasm-bindgen-futures.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Cache", "CacheStorage", "Response", "Window"] }
+
+[dev-dependencies]
+bytes.workspace = true
+bytesize.workspace = true
+homebase_converters_engine.workspace = true
+image = { workspace = true, features = ["png"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

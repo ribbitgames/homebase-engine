@@ -1,0 +1,20 @@
+[package]
+name = "homebase_collab"
+description = "Live edits of game scenes: cells as sparse CRDT overlays by entity GUID, and their frames. Hands on homebase_collab_document, the document whiteboards are. No Bevy, no I/O."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+homebase_collab_document.workspace = true
+uuid.workspace = true
+yrs.workspace = true
+
+[dev-dependencies]
+homebase_project.workspace = true
+stats_alloc.workspace = true

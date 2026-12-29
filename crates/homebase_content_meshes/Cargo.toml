@@ -1,0 +1,13 @@
+[package]
+name = "homebase_content_meshes"
+description = "The converted mesh format, and a decoder for its streams that runs in the browser too."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+thiserror.workspace = true

@@ -1,0 +1,28 @@
+[package]
+name = "homebase_player_scene"
+description = "Spawning a project's scene as the camera moves: cells, probes, characters and their paths."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["std", "async_executor", "bevy_asset", "bevy_image", "bevy_shader", "ktx2", "default_app", "3d_bevy_render", "bevy_winit", "dds", "tga", "bluenoise_texture", "dfg_lut"] }
+bevy_acl.workspace = true
+homebase_content.workspace = true
+homebase_player_assets.workspace = true
+homebase_player_content.workspace = true
+homebase_player_live.workspace = true
+homebase_project.workspace = true
+image = { workspace = true, features = ["hdr"] }
+uuid.workspace = true
+
+# bevy_winit alone does not build on Linux: it needs a window system. X11, as the player's `play`.
+[target.'cfg(target_os = "linux")'.dependencies]
+bevy = { workspace = true, features = ["x11"] }
+
+[dev-dependencies]
+homebase_collab.workspace = true

@@ -1,0 +1,30 @@
+[package]
+name = "homebase_engine"
+description = "What a Homebase game starts with: its window, and its scenes and assets streamed as they are needed. See docs/architecture/game-pipeline/code.md."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license = "MIT OR Apache-2.0"
+
+[lints]
+workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = ["std", "async_executor", "bevy_asset", "bevy_log", "bevy_image", "bevy_shader", "ktx2", "default_app", "3d_bevy_render", "bevy_winit", "dds", "bluenoise_texture", "dfg_lut"] }
+homebase_player_assets.workspace = true
+homebase_player_camera.workspace = true
+homebase_player_content.workspace = true
+homebase_player_scene.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { workspace = true, features = ["web", "webgpu"] }
+bytesize.workspace = true
+homebase_content.workspace = true
+homebase_player_page.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["Document", "Element", "Response", "Window"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+bevy = { workspace = true, features = ["multi_threaded"] }
+homebase_player_converting.workspace = true
