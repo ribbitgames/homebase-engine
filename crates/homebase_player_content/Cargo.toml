@@ -11,6 +11,8 @@ workspace = true
 
 [dependencies]
 bevy = { workspace = true, features = ["std", "async_executor", "bevy_asset", "bevy_image", "bevy_shader", "ktx2"] }
+bcdec_rs.workspace = true
+bytesize.workspace = true
 homebase_content.workspace = true
 thiserror.workspace = true
 wgpu-types.workspace = true
@@ -24,11 +26,10 @@ bytes.workspace = true
 js-sys.workspace = true
 wasm-bindgen-futures.workspace = true
 wasm-bindgen.workspace = true
-web-sys = { workspace = true, features = ["Cache", "CacheStorage", "Response", "Window"] }
+web-sys = { workspace = true, features = ["Cache", "CacheStorage", "Navigator", "Response", "Window"] }
 
 [dev-dependencies]
 bytes.workspace = true
-bytesize.workspace = true
 homebase_converters_engine.workspace = true
 image = { workspace = true, features = ["png"] }
 tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

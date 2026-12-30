@@ -1,9 +1,12 @@
 use alloc::sync::Arc;
 use core::future::{Future, ready};
+use core::sync::atomic::{AtomicU64, Ordering};
 use std::path::Path;
 
 use bevy::asset::io::{AssetReader, AssetReaderError, AssetSourceBuilder, PathStream, VecReader};
 use homebase_content::{BlobCache, Cached, LiveManifest, Tier};
+
+use crate::gpu_textures::{FULL_SIZE_BUDGET, GpuTextures, decode_blocks};
 
 /// An asset source over the branch the player follows.
 ///
@@ -13,6 +16,24 @@ use homebase_content::{BlobCache, Cached, LiveManifest, Tier};
 pub struct ContentStoreReader<T> {
     manifest: Arc<LiveManifest<T>>,
     cache: Arc<BlobCache<T>>,
+    textures: GpuTextures,
+    /// Bytes of pixels made of blocks so far.
+    decoded: AtomicU64,
+}
+
+impl<T> ContentStoreReader<T> {
+    /// A texture's file in what this GPU samples; any other file as it is.
+    fn for_this_gpu(&self, file: &[u8]) -> Vec<u8> {
+        if self.textures == GpuTextures::Pixels {
+            let full_size = self.decoded.load(Ordering::Relaxed) < FULL_SIZE_BUDGET.as_u64();
+            if let Some(pixels) = decode_blocks(file, full_size) {
+                self.decoded
+                    .fetch_add(pixels.len() as u64, Ordering::Relaxed);
+                return pixels;
+            }
+        }
+        file.to_vec()
+    }
 }
 
 /// Builds the asset source to register before `AssetPlugin`.
@@ -20,14 +41,19 @@ pub struct ContentStoreReader<T> {
 /// Registered as `"converted"`, the game loads `converted://shaders/water.wgsl`. The game keeps
 /// `manifest` to follow the branch with [`LiveManifest::switch_to`], then reloads the paths it
 /// reports.
+///
+/// `textures` is what the GPU samples: its files are turned into that as they are read.
 pub fn content_store_source<T: Tier>(
     manifest: Arc<LiveManifest<T>>,
     cache: Arc<BlobCache<T>>,
+    textures: GpuTextures,
 ) -> AssetSourceBuilder {
     AssetSourceBuilder::new(move || {
         Box::new(ContentStoreReader {
             manifest: Arc::clone(&manifest),
             cache: Arc::clone(&cache),
+            textures,
+            decoded: AtomicU64::new(0),
         })
     })
 }
@@ -50,7 +76,7 @@ impl<T: Tier> AssetReader for ContentStoreReader<T> {
             Some(bytes) => bytes,
             None => self.cache.get(key).await.ok_or_else(not_found)?,
         };
-        Ok(VecReader::new(bytes.to_vec()))
+        Ok(VecReader::new(self.for_this_gpu(&bytes)))
     }
 
     // Converted assets carry no `.meta` files: their settings were applied when they were

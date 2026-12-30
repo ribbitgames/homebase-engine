@@ -6,7 +6,7 @@ use bevy::asset::io::AssetSourceId;
 use bevy::prelude::*;
 use bytesize::ByteSize;
 use homebase_content::{BlobCache, Key, LiveManifest};
-use homebase_player_content::{WebTier, content_store_source};
+use homebase_player_content::{GpuTextures, WebTier, content_store_source};
 use homebase_player_page::{PagePlugin, start_camera};
 use wasm_bindgen::{JsCast as _, JsValue};
 use wasm_bindgen_futures::JsFuture;
@@ -31,7 +31,11 @@ pub fn run(game: Game, build: impl FnOnce(&mut App) + 'static) {
             let manifest = LiveManifest::open(Arc::clone(&cache), root)
                 .await
                 .map_err(|error| error.to_string())?;
-            Ok::<_, String>(content_store_source(Arc::new(manifest), cache))
+            Ok::<_, String>(content_store_source(
+                Arc::new(manifest),
+                cache,
+                GpuTextures::of_this_browser().await,
+            ))
         };
         match opened.await {
             Ok(source) => {

@@ -118,6 +118,7 @@ homebase_project = { path = "crates/homebase_project" }
 bevy_acl = { git = "https://github.com/bispribbit/acl_rust", rev = "814a0d247cfbb47fa712f8b76168ec5cc89c18bb" }
 anyhow = "1.0.103"
 base64 = "0.22.1"
+bcdec_rs = "0.2.1"
 bevy = { version = "0.20.1", default-features = false }
 bevy_reflect = "0.20.1"
 blake3 = "1.8.9"
